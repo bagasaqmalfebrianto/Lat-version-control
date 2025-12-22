@@ -19,20 +19,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies (mlflow + yang dibutuhkan)
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install mlflow scikit-learn pandas numpy
 
       - name: Run MLflow Project
-        working-directory: ./Project  # pindah ke folder Project biar path dataset & MLproject benar
+        working-directory: ./Project  # pindah ke folder Project supaya MLproject & dataset ketemu
         run: |
           mlflow run . \
             -P alpha=0.5 \
             -P l1_ratio=0.1 \
-            --env-manager=virtualenv  # <<< INI YANG FIX ERROR CONDA!
+            --env-manager=local   # <<< INI YANG BIKIN AMAN DI CI!
 
-      - name: Upload mlruns artifact (opsional, buat download & lihat hasil di GitHub)
+      - name: Upload mlruns artifact (opsional, buat lihat hasil run di GitHub)
         if: always()
         uses: actions/upload-artifact@v4
         with:
